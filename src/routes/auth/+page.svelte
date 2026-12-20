@@ -129,6 +129,7 @@
 	const canCreateOAuthAccount = () => {
 		return Boolean(
 			!($config?.onboarding ?? false) &&
+				($config?.features?.enable_oauth_signup ?? false) &&
 				Object.keys($config?.oauth?.providers ?? {}).length > 0
 		);
 	};
